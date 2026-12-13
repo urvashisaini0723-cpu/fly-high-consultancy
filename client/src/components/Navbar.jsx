@@ -38,10 +38,10 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 bg-navy shadow-md transition-all duration-300 md:shadow-none ${
         scrolled
-          ? "glass-nav shadow-lg py-2 bg-navy/80"
-          : "bg-navy/40 backdrop-blur-md py-4"
+          ? "py-2 md:bg-navy/80 md:backdrop-blur-md md:shadow-lg"
+          : "py-4 md:bg-navy/40 md:backdrop-blur-md"
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between">
@@ -93,9 +93,11 @@ const Navbar = () => {
             Book Free Consultation
           </Link>
           <button
-            className="md:hidden text-white text-2xl"
+            className="md:hidden text-white text-2xl p-2 -mr-2"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             {open ? <FiX /> : <FiMenu />}
           </button>
@@ -106,14 +108,15 @@ const Navbar = () => {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="mobile-menu"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "tween", duration: 0.3 }}
-            className="md:hidden fixed inset-y-0 right-0 w-3/4 max-w-sm bg-navy/95 backdrop-blur-xl z-50 p-6 flex flex-col gap-2"
+            className="md:hidden fixed inset-y-0 right-0 w-4/5 max-w-sm bg-white shadow-2xl z-[60] p-6 flex flex-col gap-2 overflow-y-auto"
           >
             <button
-              className="self-end text-white text-2xl mb-4"
+              className="self-end text-navy text-2xl mb-4 p-2 -mr-2"
               onClick={() => setOpen(false)}
               aria-label="Close menu"
             >
@@ -123,9 +126,12 @@ const Navbar = () => {
               <NavLink
                 key={l.to}
                 to={l.to}
+                onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `block px-4 py-3 rounded-xl text-white font-medium ${
-                    isActive ? "bg-sky/20 text-sky" : "hover:bg-white/5"
+                  `block px-4 py-3 rounded-xl font-medium text-base transition-colors ${
+                    isActive
+                      ? "bg-navy text-white"
+                      : "text-navy hover:bg-navy/5"
                   }`
                 }
               >
@@ -134,6 +140,7 @@ const Navbar = () => {
             ))}
             <Link
               to="/contact"
+              onClick={() => setOpen(false)}
               className="mt-4 px-5 py-3 rounded-full bg-gradient-to-r from-orange to-gold text-white font-semibold text-center"
             >
               Book Free Consultation

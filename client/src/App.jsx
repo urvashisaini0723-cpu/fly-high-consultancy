@@ -9,9 +9,6 @@ import ScrollToTop from "./components/ScrollToTop";
 import Chatbot from "./components/Chatbot";
 import Loader from "./components/Loader";
 import PageTransition from "./components/PageTransition";
-import { DreamQuizProvider } from "./context/DreamQuizContext";
-import DreamCountryQuiz from "./components/dream/DreamCountryQuiz";
-import DreamQuizLauncher from "./components/dream/DreamQuizLauncher";
 import Home from "./pages/Home";
 
 // Route-level code splitting: only Home ships in the initial bundle.
@@ -59,7 +56,7 @@ const App = () => {
   }, []);
 
   return (
-    <DreamQuizProvider>
+    <>
       {/* Splash overlays the content briefly, then fades — it never gates it. */}
       <AnimatePresence>{loading && <Loader />}</AnimatePresence>
       <Navbar />
@@ -120,15 +117,11 @@ const App = () => {
           </Suspense>
           </AnimatePresence>
         </main>
-        <Footer />
-        <WhatsAppButton />
-        <ScrollToTop />
-        <Chatbot />
-        {/* Dream Country quiz — floating launcher sits above the chatbot robot */}
-        <DreamQuizLauncher />
-        {/* Quiz modal is rendered once for the whole app */}
-        <DreamCountryQuiz />
-      </DreamQuizProvider>
+      <Footer />
+      <WhatsAppButton />
+      <ScrollToTop />
+      <Chatbot />
+    </>
   );
 };
 

@@ -5,7 +5,6 @@ import ServiceCard from "../components/ServiceCard";
 import StatsCounter from "../components/StatsCounter";
 import CountryCard from "../components/CountryCard";
 import ContactForm from "../components/ContactForm";
-import DreamCountrySection from "../components/dream/DreamCountrySection";
 import SEO, { breadcrumbSchema, webPageSchema } from "../components/SEO";
 import { services, stats } from "../data/services";
 import { countries } from "../data/countries";
@@ -164,9 +163,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
-      {/* Find Your Dream Country — interactive quiz */}
-      <DreamCountrySection />
 
       {/* Popular Countries marquee */}
       <section id="popular-countries" className="py-24 bg-white overflow-hidden scroll-mt-24">

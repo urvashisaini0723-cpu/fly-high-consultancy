@@ -1,10 +1,9 @@
 /**
  * Shared transactional email transport for Fly High Consultancy.
  *
- * This is the ONE place that knows how mail leaves the server. Both the
- * contact form (server/controllers/contactController.js) and the Dream
- * Country quiz counselling enquiry (server/controllers/counsellingController.js)
- * call sendEmail() below, so there is a single email integration to maintain.
+ * This is the ONE place that knows how mail leaves the server. The contact
+ * form (server/controllers/contactController.js) calls sendEmail() below,
+ * so there is a single email integration to maintain.
  *
  * Transport order (same as the original contact-form implementation):
  *   1. Brevo transactional API  — BREVO_API_KEY + MAIL_FROM

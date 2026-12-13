@@ -11,7 +11,7 @@ const Privacy = () => {
     <>
       <SEO
         title="Privacy Policy | Fly High Consultancy"
-        description="How Fly High Consultancy collects, uses and protects the personal details you share through our website — enquiry form and Find Your Dream Country quiz."
+        description="How Fly High Consultancy collects, uses and protects the personal details you share through our website — contact and counselling enquiry forms."
         path="/privacy"
         schema={[
           webPageSchema(
@@ -41,10 +41,10 @@ const Privacy = () => {
           <div>
             <h2 className="font-display text-2xl font-bold text-navy">1. What we collect</h2>
             <p className="mt-2">
-              When you submit our contact or counselling enquiry forms (including the "Find Your Dream Country" quiz),
-              we collect only what you type or select: your name, phone number, email, city/state, preferred contact
-              method, quiz answers, academic details and any message you choose to add. We do not collect payment
-              details through this website and we do not run third-party advertising trackers.
+              When you submit our contact or counselling enquiry forms, we collect only what you type or select:
+              your name, phone number, email, city/state, preferred contact method, academic details and any message
+              you choose to add. We do not collect payment details through this website and we do not run third-party
+              advertising trackers.
             </p>
           </div>
 
@@ -52,8 +52,8 @@ const Privacy = () => {
             <h2 className="font-display text-2xl font-bold text-navy">2. Why we collect it</h2>
             <p className="mt-2">
               Solely so our counsellors can respond to your enquiry — assess your profile, suggest destinations, courses
-              and next steps, and contact you on your preferred channel. Quiz answers are used only to generate your
-              preliminary recommendations and to help the counsellor understand your goals.
+              and next steps, and contact you on your preferred channel. Your details help the counsellor understand
+              your goals and requirements.
             </p>
           </div>
 
